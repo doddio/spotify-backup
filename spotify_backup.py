@@ -54,9 +54,9 @@ class SpotifyBackup:
         everything = (
             self.backup_playlists,
             self.backup_saved_objects,
-            self.backup_top_objects,
+            #self.backup_top_objects,
             self.backup_followed_artists,
-            self.backup_history,
+            #self.backup_history,
         )
         for func in everything:
             try:

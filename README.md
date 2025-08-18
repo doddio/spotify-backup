@@ -17,3 +17,9 @@ Run `./spotify_backup.py` with environment variables `SPOTIPY_CLIENT_ID` and `SP
 The so obtained OAuth credentials are cached in `$XDG_CONFIG_HOME/spotify-backup` and can be refreshed on consecutive runs. So you should only need to do this once.
 
 When the script is finished, a bunch on JSON files should land in a directory called `backup`.
+
+# Quick Start
+python3 -m venv venv
+source venv/bin/activate
+python3 -m pip install -r requirements.txt
+python3 spotify_backup.py -v --pretty

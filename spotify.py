@@ -8,7 +8,7 @@ from spotipy.cache_handler import CacheFileHandler
 from spotipy.oauth2 import SpotifyOAuth
 
 CLIENT_ID = os.getenv("SPOTIPY_CLIENT_ID", "aba916bbd6214fdc8bc993344439c58e")
-REDIRECT_URI = "http://localhost/"
+REDIRECT_URI = "http://127.0.0.1:8889/redirect"
 # SPOTIPY_CLIENT_SECRET must be provided via env variable
 SCOPES = (
     "playlist-read-private",
