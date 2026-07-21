@@ -5,7 +5,7 @@ from typing import Any, Callable, Dict, Iterable
 
 from spotipy import Spotify
 from spotipy.cache_handler import CacheFileHandler
-from spotipy.oauth2 import SpotifyOAuth
+from spotipy.oauth2 import SpotifyOAuth, SpotifyOauthError
 
 CLIENT_ID = os.getenv("SPOTIPY_CLIENT_ID", "aba916bbd6214fdc8bc993344439c58e")
 REDIRECT_URI = "http://localhost/"
@@ -34,7 +34,14 @@ class SpotifyClient(Spotify):
         status_forcelist = list(Spotify.default_retry_codes)
         status_forcelist.append(401)
         super().__init__(auth_manager=self._auth_manager, status_forcelist=status_forcelist)
-        self.user_id = self.me()["id"]
+        try:
+            self.user_id = self.me()["id"]
+        except SpotifyOauthError as e:
+            logger.error("Failed to authenticate with Spotify: %s", e)
+            if e.error_description == "Refresh token revoked":
+                logger.warning("Spotify refresh token revoked. Clearing cache, please retry.")
+                self.cache_path().unlink(missing_ok=True)
+            raise
 
     @staticmethod
     def cache_path() -> Path:
